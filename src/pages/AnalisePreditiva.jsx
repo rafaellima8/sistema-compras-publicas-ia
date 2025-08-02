@@ -1,39 +1,43 @@
 import React, { useEffect, useState } from "react";
-import Papa from "papaparse";
 
 export default function AnalisePreditiva() {
-  const [data, setData] = useState([]);
-  const [media, setMedia] = useState(null);
-
+  const [previsao, setPrevisao] = useState(null);
+  const [erro, setErro] = useState(null);
   useEffect(() => {
-    Papa.parse("/sinapi_ba.csv", {
-      header: true,
-      download: true,
-      complete: (results) => {
-        setData(results.data);
-        const valores = results.data
-          .map(i => parseFloat(i.Valor?.replace(",", ".")))
-          .filter(v => !isNaN(v));
-        setMedia(valores.reduce((a, b) => a + b, 0) / (valores.length || 1));
-      }
-    });
+    fetch("http://localhost:8000/analise-preditiva")
+      .then(r => r.json())
+      .then(res => {
+        if (res.erro) setErro(res.erro);
+        else setPrevisao(res);
+      })
+      .catch(e => setErro("Erro ao conectar ao backend: " + e));
   }, []);
 
   return (
     <div style={{ padding: 32 }}>
       <h2>Análise Preditiva</h2>
-      <div>
-        <b>Média dos valores do CSV:</b> {media ? media.toLocaleString("pt-BR", {minimumFractionDigits:2}) : "..."}
-      </div>
-      <div style={{ marginTop: 18 }}>
-        <b>Exemplos de itens analisados:</b>
-        <ul>
-          {data.slice(0, 10).map((item, i) => (
-            <li key={i}>{item.Descricao} - R$ {item.Valor}</li>
-          ))}
-        </ul>
-      </div>
-      {/* Integração real com API Python/Prophet pode ser feita aqui */}
+      {erro && <div style={{color:'red'}}>Erro: {erro}</div>}
+      {!previsao && !erro && <div>Carregando previsões...</div>}
+      {previsao && (
+        <>
+          <div>
+            <b>Previsão dos próximos 6 meses:</b>
+            <ul>
+              {previsao.datas.map((d, i) => (
+                <li key={d}>{d}: R$ {previsao.previsoes[i].toLocaleString("pt-BR", {minimumFractionDigits:2})}</li>
+              ))}
+            </ul>
+          </div>
+          <div style={{marginTop:18}}>
+            <b>Histórico de valores:</b>
+            <ul>
+              {previsao.historico.datas.slice(-10).map((d, i) => (
+                <li key={d}>{d}: R$ {previsao.historico.valores[previsao.historico.datas.length-10+i]?.toLocaleString("pt-BR", {minimumFractionDigits:2})}</li>
+              ))}
+            </ul>
+          </div>
+        </>
+      )}
     </div>
   );
 }

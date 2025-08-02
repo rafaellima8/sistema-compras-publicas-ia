@@ -44,50 +44,15 @@ export default function FuncionalidadesHome() {
             Funcionalidades do Sistema
           </span>
         </div>
-        <div style={{
-          display: "flex", gap: 32, marginTop: 22, flexWrap: "wrap",
-          fontSize: 19
-        }}>
-          {/* Inteligência Artificial */}
-          <div style={{ minWidth: 260, flex: 1 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 700, fontSize: 22 }}>
-              <span style={{ color: "#3d4bba", fontSize: 28 }}>⚙️</span>
-              Inteligência Artificial
-            </div>
-            <ul style={{ margin: "9px 0 0 0", paddingLeft: 20, color: "#222", fontSize: 16 }}>
-              <li>Previsão de compras com Prophet</li>
-              <li>Análise de tendências de mercado</li>
-              <li>Detecção de oportunidades</li>
-              <li>Clustering por similaridade</li>
-            </ul>
-          </div>
-          {/* Coleta Automatizada */}
-          <div style={{ minWidth: 260, flex: 1 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 700, fontSize: 22 }}>
-              <span style={{ color: "#1c90b9", fontSize: 28 }}>🛠️</span>
-              Coleta Automatizada
-            </div>
-            <ul style={{ margin: "9px 0 0 0", paddingLeft: 20, color: "#222", fontSize: 16 }}>
-              <li>Dados do PNCP em tempo real</li>
-              <li>Diário Oficial automatizado</li>
-              <li>Painel Nacional de Preços</li>
-              <li>Histórico de contratações</li>
-            </ul>
-          </div>
-          {/* Documentos Legais */}
-          <div style={{ minWidth: 260, flex: 1 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 700, fontSize: 22 }}>
-              <span style={{ color: "#d0a101", fontSize: 28 }}>📑</span>
-              Documentos Legais
-            </div>
-            <ul style={{ margin: "9px 0 0 0", paddingLeft: 20, color: "#222", fontSize: 16 }}>
-              <li>Plano Anual de Contratações</li>
-              <li>Justificativas de preços</li>
-              <li>Relatórios técnicos</li>
-              <li>Estudos preliminares</li>
-            </ul>
-          </div>
-        </div>
+        <ol style={{ marginTop: 22, fontSize: 18, color: '#1d365c', paddingLeft: 24 }}>
+          <li><b>Nova Contratação:</b> Autocomplete dinâmico, cálculo automático, uso de dados reais (sinapi_ba.csv para obras).</li>
+          <li><b>Dashboard:</b> Visualizações reais de valores, tendências, economia e conformidade.</li>
+          <li><b>Análise preditiva:</b> Modelos estatísticos/IA (RandomForest/Prophet), previsões reais, sem placeholders.</li>
+          <li><b>Plano de contratações:</b> Geração automática baseada em análise preditiva e dados reais.</li>
+          <li><b>Gerar documentos:</b> Geração/exportação de documentos conforme Lei 14.133/2021.</li>
+          <li><b>Relatórios:</b> Relatórios reais, exportáveis, com dados coletados e analisados.</li>
+          <li><b>Configurações:</b> Ajustes do sistema, integração de dados, expansão para novas categorias.</li>
+        </ol>
       </section>
     </div>
   );

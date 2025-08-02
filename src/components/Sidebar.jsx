@@ -3,21 +3,23 @@ import React, { useState } from "react";
 const MENU_ITEMS = [
   { label: "Nova Contratação", key: "nova_contratacao", icon: "🛒" },
   { label: "Dashboard", key: "dashboard", icon: "📊" },
-  { label: "Análise Preditiva", key: "analise_preditiva", icon: "🤖" },
-  { label: "Plano de Contratações", key: "plano_contratacoes", icon: "📝" },
-  { label: "Gerar Documentos", key: "gerar_documentos", icon: "📄" },
+  { label: "Análise preditiva", key: "analise_preditiva", icon: "🤖" },
+  { label: "Plano de contratações", key: "plano_contratacoes", icon: "📝" },
+  { label: "Gerar documentos", key: "gerar_documentos", icon: "📄" },
   { label: "Relatórios", key: "relatorios", icon: "📑" },
   { label: "Configurações", key: "configuracoes", icon: "⚙️" },
 ];
 
-export default function Sidebar({ loggedIn, onLogin, menu, setMenu }) {
-  const [user, setUser] = useState("");
+export default function Sidebar({ loggedIn, onLogin, menu, setMenu, setUser, setSector }) {
+  const [userLocal, setUserLocal] = useState("");
   const [pass, setPass] = useState("");
-  const [sector, setSector] = useState("Licitações");
+  const [sectorLocal, setSectorLocal] = useState("Licitações");
 
   function submit(e) {
     e.preventDefault();
-    onLogin(user, pass);
+    setUser(userLocal);
+    setSector(sectorLocal);
+    onLogin(userLocal, pass);
   }
 
   return (
@@ -40,9 +42,9 @@ export default function Sidebar({ loggedIn, onLogin, menu, setMenu }) {
           <input
             type="text"
             placeholder="admin"
-            value={user}
+            value={userLocal}
             disabled={loggedIn}
-            onChange={e => setUser(e.target.value)}
+            onChange={e => setUserLocal(e.target.value)}
             style={{
               background: "#f8f8f8", border: "1px solid #d3d3d3", borderRadius: 4,
               padding: 8, fontSize: 15
@@ -60,9 +62,9 @@ export default function Sidebar({ loggedIn, onLogin, menu, setMenu }) {
             }}
           />
           <select
-            value={sector}
+            value={sectorLocal}
             disabled={loggedIn}
-            onChange={e => setSector(e.target.value)}
+            onChange={e => setSectorLocal(e.target.value)}
             style={{
               background: "#f8f8f8", border: "1px solid #d3d3d3", borderRadius: 4,
               padding: 8, fontSize: 15
