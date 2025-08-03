@@ -1,0 +1,11 @@
+/* Ajusta o conteúdo principal para não ficar sob o menu lateral */
+.conteudo-com-menu {
+  margin-left: 220px;
+  transition: margin 0.2s;
+}
+@media (max-width: 700px) {
+  .conteudo-com-menu {
+    margin-left: 0;
+    margin-top: 80px;
+  }
+}
